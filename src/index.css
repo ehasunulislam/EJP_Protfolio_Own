@@ -1,0 +1,351 @@
+@import url("https://fonts.googleapis.com/css2?family=Caprasimo&family=Fredoka:wght@300..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Lobster&family=Quicksand:wght@300..700&display=swap");
+
+@import "tailwindcss";
+@plugin "daisyui";
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --background-color: #0e1b31;
+  --second-color: #6a59d1;
+  --primary-font: "Quicksand", sans-serif;
+  --second-font: "Fredoka", sans-serif;
+  --third-font: "Caprasimo", serif;
+}
+
+/* custom element  */
+.login-heading {
+  font-family: var(--primary-font);
+}
+
+.font {
+  font-family: var(--primary-font);
+}
+
+.font-2 {
+  font-family: var(--second-font);
+}
+
+.font-3 {
+  font-family: var(--third-font);
+}
+
+.primary-button {
+  padding: 20px 25px;
+  background: #6a59d1;
+  color: white;
+  border-radius: 10px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: 0.3s ease-in-out;
+}
+
+.primary-button:hover {
+  background-color: #6a54e7;
+}
+
+/* Header.jsx start */
+.heading-icon-section i {
+  color: var(--second-color);
+  height: 40px;
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: 0.3s ease-in-out;
+}
+
+.heading-icon-section i:hover {
+  background: var(--second-color);
+  color: white;
+}
+/* Header.jsx end */
+
+/* About.jsx start */
+.borders {
+  border-bottom: 2px solid white;
+}
+
+.font {
+  font-weight: 800;
+}
+
+@media screen and (max-width: 800px) {
+  .about-content {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .about-content .left-side {
+    margin-top: 0px;
+  }
+
+  .right-side {
+    padding: 0 20px;
+    align-items: center;
+  }
+
+  .right-side h2 {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .right-side .paragraph {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 0px;
+    width: 300px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  .number {
+    font-size: 1.5rem;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .about-content {
+    align-items: start;
+  }
+
+  .right-side {
+    align-items: start;
+  }
+
+  .right-side h2 {
+    text-align: left;
+  }
+
+  .right-side .paragraph {
+    text-align: left;
+    width: 100%;
+    max-width: 300px;
+    box-sizing: border-box;
+  }
+}
+/* About.jsx end */
+
+/* education & Skill start */
+.es-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media screen and (max-width: 900px) {
+  .es-content {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .es-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .es-content {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+/* education & Skill end */
+
+/* Get In Touch start */
+@keyframes planeFly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(60px, -60px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+.animate-planeFly {
+  animation: planeFly 0.8s ease forwards;
+}
+
+.button.group:hover .icon {
+  animation: planeFly 0.8s ease forwards;
+}
+/* Get In Touch end */
+
+/* Home (portfolio.jsx) start */
+.show-more-btn {
+  font: bold 21px Consolas;
+  color: #fff;
+  text-decoration: none;
+  padding: 18px 35px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: transparent;
+  transition: 0.2s ease;
+}
+
+.show-more-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.show-more-btn .liquid {
+  position: absolute;
+  top: -60px;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: #6a59d1;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+  z-index: 0;
+  transition: top 0.6s;
+  pointer-events: none;
+}
+
+.show-more-btn .liquid::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  border-radius: 40%;
+  background: rgba(20, 20, 20, 0.5);
+  box-shadow: 0 0 10px #6a59d1, inset 0 0 10px #6a59d1;
+  animation: animate 6s linear infinite;
+  opacity: 0.8;
+  transform: translate(-25%, -75%);
+}
+
+@keyframes animate {
+  0% {
+    transform: translate(-25%, -75%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-25%, -75%) rotate(360deg);
+  }
+}
+
+.show-more-btn:hover .liquid {
+  top: -120px;
+}
+
+.show-more-btn:hover {
+  box-shadow: 0 0 8px #6a59d1, inset 0 0 8px #6a59d1;
+}
+/* Home (portfolio.jsx) end */
+
+/* contact.jsx start */
+.input-section input,
+.input-section textarea {
+  border: none;
+  color: #fff;
+  background-color: #182142;
+  margin-bottom: 20px;
+  padding: 15px 40px 40px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.input-section textarea {
+  width: 100%;
+  resize: none;
+}
+
+.input-section textarea:focus {
+  outline: none;
+}
+
+.input-section input:focus {
+  outline: none;
+}
+
+::placeholder {
+  color: #fff;
+}
+
+.input-section input {
+  width: 100%;
+}
+/* contact.jsx end */
+
+/* card design start */
+.live-link {
+  font: bold 21px Consolas;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 25px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: transparent;
+  transition: 0.2s ease;
+}
+
+.live-link span {
+  position: relative;
+  z-index: 1;
+}
+
+.live-link .liquid {
+  position: absolute;
+  top: -60px;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: #6a59d1;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+  z-index: 0;
+  transition: top 0.6s;
+  pointer-events: none;
+}
+
+.live-link .liquid::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  border-radius: 40%;
+  background: rgba(20, 20, 20, 0.5);
+  box-shadow: 0 0 10px #6a59d1, inset 0 0 10px #6a59d1;
+  animation: animate 6s linear infinite;
+  opacity: 0.8;
+  transform: translate(-25%, -75%);
+}
+
+@keyframes animate {
+  0% {
+    transform: translate(-25%, -75%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-25%, -75%) rotate(360deg);
+  }
+}
+
+.live-link:hover .liquid {
+  top: -120px;
+}
+
+.live-link:hover {
+  box-shadow: 0 0 8px #6a59d1, inset 0 0 8px #6a59d1;
+}
+
+.project-card .card-body h2 
+{
+  font-family: var(--primary-font);
+}
+
+.project-card .card-body p
+{
+  font-family: var(--second-font);
+}
+/* card design end */
